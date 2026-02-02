@@ -1,4 +1,5 @@
-package az.hotel.model.room;
+package az.hotel.model;
+
 public class Room {
     private int roomNumber;
     private String type;
@@ -13,24 +14,22 @@ public class Room {
     }
 
     public void printInfo(){
-        System.out.println("Nomre: " + roomNumber);
-        System.out.println("Tip: " + type);
-        System.out.println("Qiymet: " + price);
-        System.out.println("Elcetanliq: " + available);
+        System.out.println("Otaq nomresi : " + roomNumber);
+        System.out.println("Tip : " + type);
+        System.out.println("Qiymet : " + price);
+        System.out.println("Elcatanliq : " + available);
     }
 
     public boolean isAvailable(){
         return available;
     }
 
-    public void reserve(){
-        if (available){
+    public void revserve(){
+        if (!available){
+            System.out.println("Otaq" + roomNumber + "artq doludur");
+        }else{
             available = false;
-            System.out.println(roomNumber + "nomreli otaq rezerv edildi");
-        }
-        else{
-            System.out.println(roomNumber + "nomreli otaq artiq rezerv edilib");
+            System.out.println("Otaq" + roomNumber + "rezervasiya olunub");
         }
     }
-
 }
